@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: zxv-records
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: DATABASE_URL
+        sync: false
+      - key: OWNER_EMAIL
+        value: zxvrecords07official@gmail.com
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: EXTRA_ACCOUNTS
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: DISCORD_INVITE_URL
+        value: https://discord.gg/5DrEKyrQg
+      - key: DISCORD_BOT_TOKEN
+        sync: false
+      - key: DISCORD_CHANNEL_ID
+        sync: false
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: zxv-data
+      mountPath: /var/data
+      sizeGB: 5
