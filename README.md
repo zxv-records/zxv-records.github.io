@@ -4,7 +4,7 @@ Artist-only music submission site for ZXV Records. Artists sign up with Google (
 
 - **Database:** Neon Postgres (`DATABASE_URL`)
 - **Hosting:** Render (`render.yaml`)
-- **Uploads:** saved on a Render persistent disk (`/var/data`)
+- **Uploads:** saved in the server's `data/` folder. On the Render free plan there is no disk, so uploaded files are lost on restart (see the deploy notes).
 
 ## Features
 
@@ -88,8 +88,17 @@ Extra accounts: add them in `.env` as `EXTRA_ACCOUNTS=email|password|name|role`.
    - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` = from the Google setup above
    - `DISCORD_BOT_TOKEN`, `DISCORD_CHANNEL_ID` = from the Discord bot setup below
    - `DISCORD_WEBHOOK_URL` = optional backup
-4. The blueprint attaches a 5 GB persistent disk at `/var/data` for audio and cover uploads. Render disks need the **Starter** plan (or higher). On the free plan there is no disk, so uploaded files disappear on restart or deploy.
-5. Deploy, then open the Render URL and log in with `zxvrecords07official@gmail.com` (Google or `OWNER_PASSWORD`).
+4. Deploy, then open the Render URL and log in with `zxvrecords07official@gmail.com` (Google or `OWNER_PASSWORD`).
+
+#### Free plan
+`render.yaml` uses `plan: free` and has no disk. On the free plan:
+- Uploads go to the server's local `data/` folder. They are lost when the service sleeps (after about 15 minutes with no traffic), restarts or deploys. Accounts, sessions and submission records stay in Neon.
+- Download or export important uploads from the owner dashboard before the service restarts.
+
+For permanent file storage, switch the service to the **Starter** plan, add a disk with mount path `/var/data`, and set `DATA_DIR=/var/data`.
+
+#### Starter plan
+Use `render-starter.yaml` as the Blueprint instead of `render.yaml`. It sets `plan: starter`, attaches a 5 GB disk at `/var/data` and sets `DATA_DIR=/var/data`. Render disks need the Starter plan or higher.
 
 ### 3. Discord bot for announcements
 

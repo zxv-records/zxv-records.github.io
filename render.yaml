@@ -2,7 +2,7 @@ services:
   - type: web
     name: zxv-records
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm ci
     startCommand: npm start
     healthCheckPath: /api/health
@@ -27,9 +27,3 @@ services:
         sync: false
       - key: DISCORD_CHANNEL_ID
         sync: false
-      - key: DATA_DIR
-        value: /var/data
-    disk:
-      name: zxv-data
-      mountPath: /var/data
-      sizeGB: 5
