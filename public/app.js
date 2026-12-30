@@ -110,7 +110,7 @@ function renderHeader() {
         </a>
         <nav class="main-nav" aria-label="Main">
           <button type="button" class="nav-link" data-scroll="how">How it works</button>
-          <button type="button" class="nav-link" data-scroll="why">Why ZXV</button>
+          <button type="button" class="nav-link" data-scroll="why">About the label</button>
           <button type="button" class="nav-link" data-scroll="faq">FAQ</button>
         </nav>
         <div class="header-actions">
@@ -147,7 +147,7 @@ function renderFooter() {
       <div class="container footer-inner">
         <div class="footer-brand">
           <a class="brand" href="#/"><img class="brand-logo" src="/logo.webp" alt="" width="36" height="36"><span class="brand-text">ZXV <em>RECORDS</em></span></a>
-          <p class="muted">Independent label. Professional releases. Real talent. Built for the Sound.</p>
+          <p class="muted">An independent record label. Open for song submissions from artists.</p>
         </div>
         <div class="footer-col">
           <h4>Label</h4>
@@ -177,26 +177,26 @@ function homeView() {
   const invite = state.config.discord_invite || 'https://discord.gg/5DrEKyrQg';
 
   const steps = [
-    ['Create your artist account', 'Sign in with Google in one click. It takes a few seconds. ZXV Records accepts artist submissions only.'],
-    ['Upload your release', 'Add your song in any audio format and your cover art in any image format. No format rules, no conversions.'],
-    ['Add your real details', 'Enter your real name and the real name of every collaborator. We need these for release paperwork.'],
-    ['We review and release', 'Our team checks your track and sends it to every major store. You keep 80% of what it earns.'],
+    ['Make an artist account', 'Sign in with Google, or use an email and password. We only take artist accounts, not labels or distributors.'],
+    ['Upload your release', 'Send the song in any audio format and the cover in any image format. We take the files as they are.'],
+    ['Add real names', 'Enter your real name and the real name of every collaborator. We need these for release paperwork.'],
+    ['We listen and release it', 'Our team checks the track and sends it to the stores. You keep 80% of what it earns.'],
   ];
 
   const features = [
-    [ICON.music, '80 / 20 split', 'Artists keep 80% of royalties. We take 20%. No setup fee. No yearly fee.'],
-    [ICON.shield, 'Your rights stay yours', 'You own your master and your work. ZXV Records only distributes it.'],
-    [ICON.upload, 'Any format accepted', 'WAV, MP3, FLAC, AIFF, OGG, M4A, ZIP or anything else. Cover art in JPG, PNG, WEBP, GIF or any image format.'],
-    [ICON.discord, 'Real support', 'Talk to the label directly on Discord. Real people, real answers.'],
+    [ICON.music, '80 / 20 split', 'You keep 80% of royalties. The label takes 20%. No fee to submit and no yearly fee.'],
+    [ICON.shield, 'You keep your rights', 'You own your master and your work. ZXV Records only handles distribution.'],
+    [ICON.upload, 'Any format is fine', 'WAV, MP3, FLAC, AIFF, OGG, M4A, ZIP, or whatever your DAW gives you. Cover art can be JPG, PNG, WEBP, GIF, or another image format.'],
+    [ICON.discord, 'Talk to us on Discord', 'A question about a release or a review? Ask in our Discord server.'],
   ];
 
   const faqs = [
-    ['What audio formats can I upload?', 'Any format. WAV, MP3, FLAC, AIFF, OGG, M4A or a ZIP file. There are no format requirements.'],
-    ['What about cover art?', 'Any image format is fine. JPG, PNG, WEBP, GIF, BMP or anything else. Just make sure the image is clear.'],
-    ['Why do you need my real name?', 'Stores and royalty agencies need the legal names of the artist and every collaborator. Add your real name on the form and a real name for each collaborator.'],
+    ['What audio formats can I upload?', 'Any format works. WAV, MP3, FLAC, AIFF, OGG, M4A, or a ZIP file. We do not reject files for the wrong format.'],
+    ['What about cover art?', 'Any image format works: JPG, PNG, WEBP, GIF, BMP, or something else. Just make sure the image is clear.'],
+    ['Why do you need my real name?', 'Stores and royalty agencies need the legal names of the artist and every collaborator. Add yours on the form, and one for each collaborator.'],
     ['Can I change the ℗ & © line?', `No. The line "℗ & © ${year} ZXV RECORDS. All rights reserved." is set by the label and locked on the form.`],
-    ['How much does it cost?', 'Nothing up front. ZXV Records takes 20% of royalties. You keep 80%.'],
-    ['Do you accept labels or distributors?', 'No. ZXV Records accepts artist submissions only.'],
+    ['How much does it cost?', 'Nothing to submit. ZXV Records takes 20% of royalties and you keep 80%.'],
+    ['Do you accept labels or distributors?', 'No. We only take submissions from artists.'],
   ];
 
   return `
@@ -204,20 +204,20 @@ function homeView() {
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="container hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow">Independent music label · Worldwide distribution</p>
+        <p class="eyebrow">Independent record label · Open for submissions</p>
         <h1>Release your music.<br><span class="accent">Keep 80%</span> of your royalties.</h1>
-        <p class="lead">ZXV Records is an independent label for real talent. Send us your track in any format. We review it, release it to Spotify, Apple Music, TikTok and 180+ stores, and you keep 80% of what it earns.</p>
+        <p class="lead">ZXV Records is an independent label. Send us your track in any format. We check it, put it on Spotify, Apple Music, TikTok and other stores, and you keep 80% of what it earns.</p>
         <div class="hero-cta">
           <a class="btn btn-primary btn-lg" href="#/submit">Submit your song</a>
           <a class="btn btn-ghost btn-lg" href="${esc(invite)}" target="_blank" rel="noopener">${ICON.discord} Join our Discord</a>
         </div>
-        <p class="hero-note">Free to submit. No hidden fees. You stay the owner of your music.</p>
+        <p class="hero-note">Free to submit. No hidden fees. The music stays yours.</p>
       </div>
       <div class="hero-visual" aria-hidden="true">
         <div class="release-mock">
           <div class="mock-top">
-            <span class="mock-badge">NOW ACCEPTING DEMOS</span>
-            <span class="mock-live"><i></i>LIVE</span>
+            <span class="mock-badge">NEW RELEASE</span>
+            <span class="mock-live"><i></i>OUT NOW</span>
           </div>
           <div class="mock-cover"><img src="/hero-cover.jpg" alt=""></div>
           <div class="mock-info">
@@ -231,19 +231,10 @@ function homeView() {
     </div>
   </section>
 
-  <section class="stats-band">
-    <div class="container stats-grid">
-      <div class="stat"><strong>80%</strong><span>Royalties you keep</span></div>
-      <div class="stat"><strong>20%</strong><span>Label share. Nothing more.</span></div>
-      <div class="stat"><strong>180+</strong><span>Stores and platforms</span></div>
-      <div class="stat"><strong>Any</strong><span>Audio and image format</span></div>
-    </div>
-  </section>
-
   <section class="section" id="how">
     <div class="container">
       <p class="eyebrow">How it works</p>
-      <h2 class="section-title">From your demo to every platform in four steps.</h2>
+      <h2 class="section-title">How a release works</h2>
       <div class="steps-grid">
         ${steps
           .map(
@@ -261,8 +252,8 @@ function homeView() {
 
   <section class="section section-alt" id="why">
     <div class="container">
-      <p class="eyebrow">Why ZXV Records</p>
-      <h2 class="section-title">Built for artists. Built for the sound.</h2>
+      <p class="eyebrow">Why ZXV</p>
+      <h2 class="section-title">What you get with ZXV Records</h2>
       <div class="features-grid">
         ${features
           .map(
@@ -278,8 +269,8 @@ function homeView() {
       <div class="cp-banner">
         <div>
           <p class="eyebrow">Rights line</p>
-          <h2>One fixed label line. No surprises.</h2>
-          <p class="muted">Every ZXV Records release carries the same rights line. It is locked by the label and cannot be changed on the upload form.</p>
+          <h2>The rights line is set by the label</h2>
+          <p class="muted">Every ZXV Records release carries this line: "℗ &amp; © ${year} ZXV RECORDS. All rights reserved." It is locked on the upload form and cannot be changed.</p>
         </div>
         <div class="cp-lock-demo">${ICON.lock}<span>℗ &amp; © ${year} ZXV RECORDS. All rights reserved.</span><em>Locked</em></div>
       </div>
@@ -289,7 +280,7 @@ function homeView() {
   <section class="section" id="faq">
     <div class="container narrow">
       <p class="eyebrow">FAQ</p>
-      <h2 class="section-title">Questions, answered.</h2>
+      <h2 class="section-title">Common questions</h2>
       <div class="faq-list">
         ${faqs
           .map(
@@ -308,8 +299,8 @@ function homeView() {
     <div class="container">
       <div class="cta-band">
         <div>
-          <h2>Got a song ready?</h2>
-          <p class="muted">Send it to ZXV Records today. It takes about two minutes.</p>
+          <h2>Have a song to send?</h2>
+          <p class="muted">The form takes about two minutes.</p>
         </div>
         <div class="hero-cta">
           <a class="btn btn-primary btn-lg" href="#/submit">Submit your song</a>
@@ -646,8 +637,8 @@ function doneView(id) {
       <div class="card success-card">
         <span class="success-icon">${ICON.check}</span>
         <p class="eyebrow">Release received</p>
-        <h1>Your song is with ZXV Records.</h1>
-        <p class="muted">Release reference <strong>#${esc(id)}</strong>. Our team will review your song and contact you at your email. You can track it in My releases.</p>
+        <h1>We have your release.</h1>
+        <p class="muted">Reference <strong>#${esc(id)}</strong>. We will listen to the song and reply to your email. You can find it under My releases.</p>
         <div class="cp-readonly">${ICON.lock}<span>${esc(cpLine)}</span></div>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#/releases">View my releases</a>
@@ -673,7 +664,7 @@ async function releasesView() {
         <div class="card center-card">
           <span class="success-icon">${ICON.music}</span>
           <h1>No releases yet.</h1>
-          <p class="muted">Submit your first song to ZXV Records. It takes about two minutes.</p>
+          <p class="muted">Send your first song to ZXV Records. The form takes about two minutes.</p>
           <a class="btn btn-primary btn-lg" href="#/submit">Submit a release</a>
         </div>
       </div>
@@ -685,7 +676,7 @@ async function releasesView() {
       <div class="page-head page-head-row">
         <div>
           <p class="eyebrow">Artist dashboard · My releases</p>
-          <h1>Your songs at ZXV Records.</h1>
+          <h1>Your releases</h1>
         </div>
         <a class="btn btn-primary" href="#/submit">Submit a release</a>
       </div>
@@ -757,8 +748,8 @@ async function ownerView() {
       <div class="container">
         <div class="page-head">
           <p class="eyebrow">Owner dashboard</p>
-          <h1>ZXV Records control room.</h1>
-          <p class="lead">See every song sent to the label, download files, and send announcements to your Discord server.</p>
+          <h1>Everything sent to the label</h1>
+          <p class="lead">Every song sent to ZXV Records, with files to download, and announcements for your Discord server.</p>
         </div>
         <div class="tabs" role="tablist">
           <button type="button" class="tab-btn" data-tab="overview">Overview</button>
@@ -963,15 +954,15 @@ function renderOwnerBody() {
     <div class="two-col">
       <section class="card">
         <h2>Send an announcement</h2>
-        <p class="muted">Your ZXV Records bot posts this in your Discord announcement channel.</p>
+        <p class="muted">Posts this in your Discord announcement channel.</p>
         <label class="field"><span>Title <small>(optional)</small></span><input id="annTitle" placeholder="e.g. New release this Friday" maxlength="200"></label>
         <label class="field"><span>Message <em>*</em></span><textarea id="annMessage" rows="5" placeholder="Write your announcement…" maxlength="1800"></textarea></label>
         <div id="annError" class="alert error" hidden></div>
         <button class="btn btn-primary" id="annSendBtn" type="button">${ICON.discord} Send to Discord</button>
       </section>
       <section class="card">
-        <div class="card-row"><h2>Discord bot</h2>${statusPill}</div>
-        <p class="muted">Paste the ID of your announcement channel. The bot posts there. The bot must be in your server and have permission to send messages in that channel.</p>
+        <div class="card-row"><h2>Discord delivery</h2>${statusPill}</div>
+        <p class="muted">Bot option: paste the ID of your announcement channel. The bot must be in your server and allowed to send messages there.</p>
         <label class="field"><span>Announcement channel ID</span><input id="channelIdInput" value="${esc(settings.channel_id || '')}" placeholder="e.g. 1234567890123456789" inputmode="numeric" autocomplete="off"></label>
         <div class="inline-actions">
           <button class="btn btn-primary" id="channelSaveBtn" type="button">Save channel</button>
@@ -985,9 +976,9 @@ function renderOwnerBody() {
             <li>Paste the number here and click Save channel.</li>
           </ol>
         </details>
-        <details class="how-webhook">
-          <summary>Use a webhook instead (optional)</summary>
-          <p class="muted small">If the bot is not ready yet, announcements can go through a channel webhook. The bot is used first when both are set.</p>
+        <details class="how-webhook"${settings.webhook_configured && !botReady ? ' open' : ''}>
+          <summary>Post with a webhook</summary>
+          <p class="muted small">You can post announcements through a channel webhook instead of the bot. If both are set, the bot is used first.</p>
           <label class="field"><span>Webhook URL</span><input id="webhookInput" type="url" placeholder="https://discord.com/api/webhooks/…" autocomplete="off"></label>
           <div class="inline-actions">
             <button class="btn btn-ghost btn-sm" id="webhookSaveBtn" type="button">Save webhook</button>
